@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GEG",
+  "ECE",
+  "GEG"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "E": "minecraft:bone_block",
+  "C": "minecraft:wither_skeleton_skull"
+ },
+ "result": {
+  "id": "magicschools:totem_necro"
+ }
+}

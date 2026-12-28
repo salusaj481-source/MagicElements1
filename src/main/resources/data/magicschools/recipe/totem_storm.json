@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GEG",
+  "ECE",
+  "GEG"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "E": "minecraft:amethyst_shard",
+  "C": "minecraft:lightning_rod"
+ },
+ "result": {
+  "id": "magicschools:totem_storm"
+ }
+}

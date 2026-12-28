@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GEG",
+  "ECE",
+  "GEG"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "E": "minecraft:blaze_rod",
+  "C": "minecraft:magma_block"
+ },
+ "result": {
+  "id": "magicschools:totem_fire"
+ }
+}

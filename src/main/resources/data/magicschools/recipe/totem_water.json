@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GEG",
+  "ECE",
+  "GEG"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "E": "minecraft:prismarine_shard",
+  "C": "minecraft:blue_ice"
+ },
+ "result": {
+  "id": "magicschools:totem_water"
+ }
+}

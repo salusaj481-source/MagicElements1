@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GEG",
+  "ECE",
+  "GEG"
+ ],
+ "key": {
+  "G": "minecraft:gold_ingot",
+  "E": "minecraft:iron_block",
+  "C": "minecraft:deepslate"
+ },
+ "result": {
+  "id": "magicschools:totem_earth"
+ }
+}

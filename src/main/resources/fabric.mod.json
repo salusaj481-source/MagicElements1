@@ -1,0 +1,22 @@
+{
+ "schemaVersion": 1,
+ "id": "magicschools",
+ "version": "1.0.0",
+ "name": "Magic Schools",
+ "environment": "*",
+ "icon": "assets/magicschools/icon.png",
+ "entrypoints": {
+  "main": [
+   "mm.Mod"
+  ],
+  "client": [
+   "mm.ModClient"
+  ]
+ },
+ "depends": {
+  "fabricloader": ">=0.19.0",
+  "minecraft": "1.21.11",
+  "java": ">=21",
+  "fabric-api": "*"
+ }
+}
