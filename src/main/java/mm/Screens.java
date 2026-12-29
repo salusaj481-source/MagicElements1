@@ -59,9 +59,9 @@ public class Screens {
         @Override
         protected void init() {
             int radius = Math.min(width, height) / 2 - 30;
-            for (int i = 1; i <= 10; i++) {
+            for (int i = 1; i <= 11; i++) {
                 final int level = i;
-                double a = -Math.PI / 2 + (i - 1) * Math.PI / 5;
+                double a = -Math.PI / 2 + (i - 1) * Math.PI * 2 / 11;
                 int x = width / 2 + (int) (Math.cos(a) * radius * 1.35) - 48;
                 int y = height / 2 + (int) (Math.sin(a) * radius) - 10;
                 Text name = Text.translatable("spell.magicschools." + Mod.SCHOOLS[data.school()] + "." + i);

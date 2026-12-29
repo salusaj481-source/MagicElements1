@@ -3,6 +3,7 @@ package mm;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -11,11 +12,17 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.world.Heightmap;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.Hand;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -89,7 +96,7 @@ public class Magic {
         int xp = d.xp() + amount;
         int mana = d.mana();
         int sel = d.sel();
-        while (level < 10 && xp >= need(level)) {
+        while (level < 11 && xp >= need(level)) {
             xp -= need(level);
             level++;
             mana = maxMana(level);
@@ -97,7 +104,7 @@ public class Magic {
             p.sendMessage(Text.translatable("msg.magicschools.level", level), true);
             p.getEntityWorld().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_PLAYER_LEVELUP, SoundCategory.PLAYERS, 1f, 1f);
         }
-        if (level >= 10) xp = 0;
+        if (level >= 11) xp = 0;
         p.setAttached(DATA, new Data(d.school(), level, xp, mana, sel));
     }
 
@@ -118,10 +125,15 @@ public class Magic {
             p.sendMessage(Text.translatable("msg.magicschools.mana"), true);
             return;
         }
+        if (level == 11 && Crater.busy()) {
+            p.sendMessage(Text.translatable("msg.magicschools.busy"), true);
+            return;
+        }
         p.setAttached(DATA, d.with(d.mana() - cost(level)));
         COOLDOWN.put(p.getUuid(), now + 300 + level * 250L);
         ServerWorld w = (ServerWorld) p.getEntityWorld();
         w.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENTITY_EVOKER_CAST_SPELL, SoundCategory.PLAYERS, 1f, 1.6f - level * 0.08f);
+        if (level == 11) doom(w, p, d.school());
         if (d.school() == 4) {
             summon(w, p, level);
             return;
@@ -130,7 +142,16 @@ public class Magic {
         Vec3d look = p.getRotationVector();
         Vec3d from = p.getEyePos().add(look.multiply(1.2 + size(level)));
         boolean grief = p.canModifyBlocks();
-        if (level == 10 && school != 2) {
+        if (level == 11) return;
+        if (school == 0 && level >= 8) {
+            Vec3d target = w.raycast(new RaycastContext(p.getEyePos(), p.getEyePos().add(look.multiply(64)), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, p)).getPos();
+            SpellEntity.launch(w, p, level, target, grief);
+            p.swingHand(Hand.MAIN_HAND, true);
+            for (int i = 0; i < 48; i++) {
+                double a = Math.PI * i / 24;
+                w.spawnParticles(ParticleTypes.FLAME, p.getX() + Math.cos(a) * 2, p.getY() + 0.1, p.getZ() + Math.sin(a) * 2, 2, 0.05, 0.3, 0.05, 0.02);
+            }
+        } else if (level == 10 && school != 2) {
             Vec3d target = w.raycast(new RaycastContext(p.getEyePos(), p.getEyePos().add(look.multiply(64)), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, p)).getPos();
             Vec3d start = target.add(school == 3 ? 0 : -10, 30, school == 3 ? 0 : -6);
             SpellEntity.shoot(w, p, school, level, start, target.subtract(start), grief);
@@ -146,6 +167,18 @@ public class Magic {
         }
     }
 
+    static void doom(ServerWorld w, ServerPlayerEntity p, int school) {
+        Vec3d eye = p.getEyePos();
+        var hit = w.raycast(new RaycastContext(eye, eye.add(p.getRotationVector().multiply(128)), RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, p));
+        Vec3d target = hit.getPos();
+        if (hit.getType() == HitResult.Type.MISS) target = new Vec3d(target.x, w.getTopY(Heightmap.Type.MOTION_BLOCKING, (int) Math.floor(target.x), (int) Math.floor(target.z)), target.z);
+        for (var effect : List.of(StatusEffects.SLOW_FALLING, StatusEffects.RESISTANCE, StatusEffects.FIRE_RESISTANCE, StatusEffects.WATER_BREATHING)) {
+            p.addStatusEffect(new StatusEffectInstance(effect, 12000, 4));
+        }
+        Vec3d start = target.add(-20, 60, -12);
+        SpellEntity.shoot(w, p, school, 11, start, target.subtract(start), p.canModifyBlocks());
+    }
+
     public static float size(int level) {
         return 0.14f + (float) Math.pow(level, 1.6) * 0.065f;
     }
@@ -153,7 +186,7 @@ public class Magic {
     static void summon(ServerWorld w, ServerPlayerEntity p, int level) {
         Box area = p.getBoundingBox().expand(128);
         for (MinionEntity old : w.getEntitiesByClass(MinionEntity.class, area, m -> p.getUuid().equals(m.owner))) old.discard();
-        String[] squads = {"0", "12", "112", "1122", "334", "3334", "33344", "5566", "555666", "555664477"};
+        String[] squads = {"0", "12", "112", "1122", "334", "3334", "33344", "5566", "555666", "555664477", "55556666444777"};
         String squad = squads[level - 1];
         for (int i = 0; i < squad.length(); i++) {
             double a = Math.PI * 2 * i / squad.length();

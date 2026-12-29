@@ -3,6 +3,7 @@ package mm;
 import java.util.function.Function;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -70,6 +71,8 @@ public class Mod implements ModInitializer {
             if (handler.player.getAttached(Magic.DATA) == null) handler.player.setAttached(Magic.DATA, Magic.NONE);
         });
         ServerTickEvents.END_SERVER_TICK.register(Magic::tick);
+        ServerTickEvents.END_SERVER_TICK.register(Crater::tick);
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> Crater.clear());
         ServerLivingEntityEvents.AFTER_DEATH.register(Magic::death);
     }
 }

@@ -60,7 +60,7 @@ public class ModClient implements ClientModInitializer {
             c.fill(32, y + 14, 32 + 110 * d.mana() / Magic.maxMana(d.level()), y + 22, colors[d.school()]);
             c.drawTextWithShadow(mc.textRenderer, d.mana() + "/" + Magic.maxMana(d.level()), 34, y + 14, 0xFFFFFFFF);
             c.fill(32, y + 27, 142, y + 30, 0xFF202030);
-            c.fill(32, y + 27, 32 + (d.level() >= 10 ? 110 : 110 * d.xp() / Magic.need(d.level())), y + 30, 0xFF80FF40);
+            c.fill(32, y + 27, 32 + (d.level() >= 11 ? 110 : 110 * d.xp() / Magic.need(d.level())), y + 30, 0xFF80FF40);
         });
     }
 }

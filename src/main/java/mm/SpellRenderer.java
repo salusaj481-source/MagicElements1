@@ -41,13 +41,15 @@ public class SpellRenderer extends EntityRenderer<SpellEntity, SpellRenderer.Sta
         float age = s.age, yaw = s.yaw, pitch = s.pitch;
         queue.submitCustom(matrices, RenderLayers.entityTranslucentEmissive(texture), (entry, consumer) -> {
             Geo g = new Geo(entry, consumer);
-            float r = Magic.size(level);
+            float r = Magic.size(level) * 1.35f;
             if (blast > 0) {
                 float f = blast / 14f;
                 int alpha = (int) (230 * Math.max(0, 1 - f)) << 24;
                 int[] base = {0xFF8020, 0xC0A070, 0x60C8FF, 0xC0A0FF, 0x60FF90};
                 g.ball(r * (0.6f + f * 1.5f), alpha / 2 & 0xFF000000 | 0xFFFFFF);
-                for (int i = 0; i < 1 + level / 4; i++) {
+                g.box(0, level * 0.9f, 0, r * (1 - f), level * 1.8f, r * (1 - f), alpha | base[school]);
+                g.box(0, level * 0.9f, 0, r * 0.4f * (1 - f), level * 2.2f, r * 0.4f * (1 - f), alpha | 0xFFFFFF);
+                for (int i = 0; i < 2 + level / 3; i++) {
                     g.ring((0.5f + level * 0.65f) * f * (1 - i * 0.22f), 0.15f + level * 0.07f, alpha | base[school]);
                     g.m.rotateX(0.5f);
                 }

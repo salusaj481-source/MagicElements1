@@ -1,5 +1,7 @@
 {
  "msg.magicschools.level": "Уровень магии: %s",
+ "msg.magicschools.crater": "Кратер готов",
+ "msg.magicschools.busy": "Кратер ещё формируется",
  "msg.magicschools.mana": "Не хватает маны",
  "screen.magicschools.school": "Выберите школу магии",
  "screen.magicschools.wheel": "Заклинания",
@@ -23,6 +25,7 @@
  "spell.magicschools.fire.8": "Комета",
  "spell.magicschools.fire.9": "Адская комета",
  "spell.magicschools.fire.10": "Метеорит",
+ "spell.magicschools.fire.11": "Конец света",
  "school.magicschools.earth": "Земля",
  "entity.magicschools.stone_titan": "Каменный Титан",
  "item.magicschools.totem_earth": "Тотем: Каменный Титан",
@@ -37,6 +40,7 @@
  "spell.magicschools.earth.8": "Три валуна",
  "spell.magicschools.earth.9": "Рунный каскад",
  "spell.magicschools.earth.10": "Астероид",
+ "spell.magicschools.earth.11": "Раскол мира",
  "school.magicschools.water": "Вода и Лёд",
  "entity.magicschools.leviathan": "Ледяной Левиафан",
  "item.magicschools.totem_water": "Тотем: Ледяной Левиафан",
@@ -51,6 +55,7 @@
  "spell.magicschools.water.8": "Дракон",
  "spell.magicschools.water.9": "Ледяной дракон",
  "spell.magicschools.water.10": "Цунами",
+ "spell.magicschools.water.11": "Великий потоп",
  "school.magicschools.storm": "Гром",
  "entity.magicschools.storm_lord": "Владыка Бури",
  "item.magicschools.totem_storm": "Тотем: Владыка Бури",
@@ -65,6 +70,7 @@
  "spell.magicschools.storm.8": "Торнадо",
  "spell.magicschools.storm.9": "Плазмоторнадо",
  "spell.magicschools.storm.10": "Небесный столб",
+ "spell.magicschools.storm.11": "Гнев небес",
  "school.magicschools.necro": "Некромантия",
  "entity.magicschools.archlich": "Архилич",
  "item.magicschools.totem_necro": "Тотем: Архилич",
@@ -78,5 +84,6 @@
  "spell.magicschools.necro.7": "Орден",
  "spell.magicschools.necro.8": "Паладины",
  "spell.magicschools.necro.9": "Мрачный орден",
- "spell.magicschools.necro.10": "Легион"
+ "spell.magicschools.necro.10": "Легион",
+ "spell.magicschools.necro.11": "Армия смерти"
 }

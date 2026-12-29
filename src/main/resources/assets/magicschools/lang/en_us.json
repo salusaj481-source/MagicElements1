@@ -1,5 +1,7 @@
 {
  "msg.magicschools.level": "Magic level: %s",
+ "msg.magicschools.crater": "The crater is complete",
+ "msg.magicschools.busy": "The crater is still forming",
  "msg.magicschools.mana": "Not enough mana",
  "screen.magicschools.school": "Choose your school of magic",
  "screen.magicschools.wheel": "Spells",
@@ -23,6 +25,7 @@
  "spell.magicschools.fire.8": "Comet",
  "spell.magicschools.fire.9": "Hell Comet",
  "spell.magicschools.fire.10": "Meteor",
+ "spell.magicschools.fire.11": "Doomsday",
  "school.magicschools.earth": "Earth",
  "entity.magicschools.stone_titan": "Stone Titan",
  "item.magicschools.totem_earth": "Totem: Stone Titan",
@@ -37,6 +40,7 @@
  "spell.magicschools.earth.8": "Cascade",
  "spell.magicschools.earth.9": "Rune Cascade",
  "spell.magicschools.earth.10": "Asteroid",
+ "spell.magicschools.earth.11": "World Breaker",
  "school.magicschools.water": "Water & Ice",
  "entity.magicschools.leviathan": "Frost Leviathan",
  "item.magicschools.totem_water": "Totem: Frost Leviathan",
@@ -51,6 +55,7 @@
  "spell.magicschools.water.8": "Dragon",
  "spell.magicschools.water.9": "Frost Dragon",
  "spell.magicschools.water.10": "Tsunami",
+ "spell.magicschools.water.11": "Deluge",
  "school.magicschools.storm": "Thunder",
  "entity.magicschools.storm_lord": "Storm Lord",
  "item.magicschools.totem_storm": "Totem: Storm Lord",
@@ -65,6 +70,7 @@
  "spell.magicschools.storm.8": "Tornado",
  "spell.magicschools.storm.9": "Plasma Tornado",
  "spell.magicschools.storm.10": "Sky Pillar",
+ "spell.magicschools.storm.11": "Heaven Wrath",
  "school.magicschools.necro": "Necromancy",
  "entity.magicschools.archlich": "Archlich",
  "item.magicschools.totem_necro": "Totem: Archlich",
@@ -78,5 +84,6 @@
  "spell.magicschools.necro.7": "Order",
  "spell.magicschools.necro.8": "Paladins",
  "spell.magicschools.necro.9": "Dark Order",
- "spell.magicschools.necro.10": "Legion"
+ "spell.magicschools.necro.10": "Legion",
+ "spell.magicschools.necro.11": "Death Army"
 }
